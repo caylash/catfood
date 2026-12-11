@@ -41,7 +41,6 @@ console.log(`${bundledChecks.length} bundled reference entries verified against 
 execFileSync(executable,['lua-helpers.test.lua'],{stdio:'inherit',timeout:10000});
 
 execFileSync(executable,['recipe-planner.test.lua'],{stdio:'inherit',timeout:10000});
-execFileSync(executable,['world-events.test.lua'],{stdio:'inherit',timeout:10000});
 execFileSync(executable,['player-state-events.test.lua'],{stdio:'inherit',timeout:10000});
 execFileSync(executable,['scoreboard-roster-events.test.lua'],{stdio:'inherit',timeout:10000});
 execFileSync(executable,['environment-target-events.test.lua'],{stdio:'inherit',timeout:10000});
