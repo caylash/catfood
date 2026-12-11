@@ -56,8 +56,8 @@ for (const [location, info] of Object.entries(lock.packages)) {
     }
 }
 for (const [file, contents] of [
-    ['docs/npm-dependency-licenses.md', inventory.join('\n') + '\n'],
-    ['docs/npm-runtime-notices.txt', notices.join('\n\n' + '='.repeat(78) + '\n\n') + '\n'],
+    ['licenses/npm-dependency-licenses.md', inventory.join('\n') + '\n'],
+    ['licenses/npm-runtime-notices.txt', notices.join('\n\n' + '='.repeat(78) + '\n\n') + '\n'],
 ]) {
     const destination = path.join(root, file);
     if (mode === '--write') writeFileSync(destination, contents);

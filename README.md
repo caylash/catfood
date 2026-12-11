@@ -1,6 +1,6 @@
 # Catfood
 
-Desktop Lua and JSON editor built with Electron, Monaco, and Vite. The original Catfood source is licensed under the [MIT License](LICENSE).
+Desktop Lua and JSON editor built with Electron, Monaco, and Vite. The original Catfood source is licensed under the [MIT License](licenses/LICENSE).
 
 ## Editor features
 
@@ -42,7 +42,7 @@ See [contributing](CONTRIBUTING.md) for the full verification and formatting com
 | `scripts/` | Build, license inventory, and development checks |
 | `local-sandbox/` | Standalone Windows debugger isolation |
 | `assets/` | Icons and fonts |
-| `docs/` | Project documentation |
+| `licenses/` | License notices and source inventory |
 
 Generated files, private Lua examples, and unrelated local experiments are kept out of source control. The publication contains the product source and its necessary build and test infrastructure, not the private example-script collection.
 
@@ -50,8 +50,7 @@ Generated files, private Lua examples, and unrelated local experiments are kept 
 
 - [Catfood documentation](https://catfood.gitbook.io/catfood-docs)
 - [Contributing](CONTRIBUTING.md)
-- [Third-party notices](THIRD_PARTY_NOTICES.md)
-- [Native source contracts](docs/native-source-contracts.md)
-- [Native source inventory](docs/native-source-inventory.json)
+- [Third-party notices](licenses/THIRD_PARTY_NOTICES.md)
+- [Native source inventory](licenses/native-source-inventory.json)
 
-Catfood's original code uses the [MIT license](LICENSE). Third-party components retain their individual licenses and notices. See the native source inventory for unresolved provenance checks.
+Catfood's original code uses the [MIT license](licenses/LICENSE). Third-party components retain their individual licenses and notices. See the native source inventory for unresolved provenance checks.

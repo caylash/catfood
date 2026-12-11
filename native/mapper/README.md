@@ -41,10 +41,10 @@ These formatters are development tools, not runtime dependencies.
 
 ## Before publication
 
-Native notice locations are recorded in [third-party notices](../../THIRD_PARTY_NOTICES.md); the mapper still needs its own publication review:
+Native notice locations are recorded in [third-party notices](../../licenses/THIRD_PARTY_NOTICES.md); the mapper still needs its own publication review:
 
 - Confirm the contributor history and original revision, if available, for files carried over from the maintainer's earlier project. Their CC0 dedication is retained in [licenses/CC0-1.0.txt](licenses/CC0-1.0.txt).
-- Retain the root MIT license for Catfood's own code and the individual component licenses. Review the [native source inventory](../../docs/native-source-inventory.json) for unresolved origin evidence.
+- Retain the MIT license for Catfood's own code and the individual component licenses. Review the [native source inventory](../../licenses/native-source-inventory.json) for unresolved origin evidence.
 - Publish source and build inputs without local build directories, generated worker bytes, session keys, or private artifacts.
 - Record build and test results for the exact source revision selected for release.
 
@@ -53,7 +53,6 @@ Native notice locations are recorded in [third-party notices](../../THIRD_PARTY_
 - The cleanup has passed formatting and static comparison checks. It has not been compiled or runtime-tested during this cleanup, and existing build outputs do not validate the edited sources.
 - The editor CI does not build or test the native mapper. The formatting workflow adds source checks only.
 - The payload build still contains a fixed Visual Studio installation path and version-specific JDK fallback paths. A clean build on another machine has not been verified.
-- The [source contracts](../../docs/native-source-contracts.md) now describe buffer ownership, unsupported concurrency, error-state lifetime, and validation limits. These notes have not been runtime-verified.
 - Numeric diagnostics and implementation-specific offsets still need an inventory of their meanings and supported platform assumptions.
 - The local publication-candidate file scan now includes the native sources. Gitleaks 8.30.1 reports no remaining findings with the reviewed root configuration. Exceptions cover the documented public TLS fixture and two exact upstream xxHash expressions; an unexpected private-key path was still detected. Repository ignore rules define the candidate set, and the default directory scan does not expand archives or prove the absence of encoded credentials.
 - A Git history secret scan and hosted CI remain deferred until the publication repository is prepared. The current local source copy has no Git history.
