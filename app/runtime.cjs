@@ -24,7 +24,7 @@ function createRuntime({ app, dialog, window, smoke = false }) {
     const sessionFile = path.join(app.getPath('userData'), 'game-session.json');
     const mapper = app.isPackaged
         ? path.join(process.resourcesPath, 'catfood-mapper.exe')
-        : path.join(__dirname, 'native', 'mapper', 'build', 'Release', 'catfood-mapper.exe');
+        : path.join(__dirname, '..', 'native', 'mapper', 'build', 'Release', 'catfood-mapper.exe');
     let session = null;
     let execution = Promise.resolve();
     let reloadOperation=null;

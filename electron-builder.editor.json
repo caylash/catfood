@@ -12,16 +12,16 @@
     "splash.html",
     "assets/catfood-tin.ico",
     "assets/fonts/*-LICENSE.txt",
-    "main.cjs",
-    "preload.cjs",
-    "runtime.cjs",
-    "local-debugger.cjs",
-    "forge-snapshot.cjs",
-    "managed-protocol.cjs",
-    "workspace.cjs",
-    "mcp-bridge.cjs",
-    "mcp-server.cjs",
-    "editor-ipc-policy.cjs"
+    "app/main.cjs",
+    "app/preload.cjs",
+    "app/runtime.cjs",
+    "app/local-debugger.cjs",
+    "app/forge-snapshot.cjs",
+    "app/managed-protocol.cjs",
+    "app/workspace.cjs",
+    "app/mcp-bridge.cjs",
+    "app/mcp-server.cjs",
+    "app/editor-ipc-policy.cjs"
   ],
   "extraResources": [
     {
@@ -63,7 +63,9 @@
     {
       "from": "assets/fonts",
       "to": "licenses/fonts",
-      "filter": ["*-LICENSE.txt"]
+      "filter": [
+        "*-LICENSE.txt"
+      ]
     }
   ],
   "win": {

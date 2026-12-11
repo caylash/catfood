@@ -5,6 +5,7 @@ const { createRuntime } = require('./runtime.cjs');
 const { createLocalDebugger } = require('./local-debugger.cjs');
 const { parseForgeSnapshot, MAX_BYTES: SNAPSHOT_LIMIT } = require('./forge-snapshot.cjs');
 const path = require('node:path');
+const appRoot = path.resolve(__dirname, '..');
 const { createEditorIpcPolicy } = require('./editor-ipc-policy.cjs');
 const fs = require('node:fs');
 const { randomUUID } = require('node:crypto');
@@ -44,7 +45,7 @@ if (ownsInstance)
                   resizable: false,
                   skipTaskbar: true,
                   backgroundColor: '#181818',
-                  icon: path.join(__dirname, 'assets', 'catfood-tin.ico'),
+                  icon: path.join(appRoot, 'assets', 'catfood-tin.ico'),
                   webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true },
               });
         let splashLoaded;
@@ -54,7 +55,7 @@ if (ownsInstance)
                 if (!splash.isDestroyed()) splash.show();
             });
             splashLoaded = splash
-                .loadFile(path.join(__dirname, 'splash.html'), {
+                .loadFile(path.join(appRoot, 'splash.html'), {
                     query: { version: app.getVersion() },
                 })
                 .catch((error) => {
@@ -70,7 +71,7 @@ if (ownsInstance)
             show: false,
             backgroundColor: '#181818',
             title: 'Catfood',
-            icon: path.join(__dirname, 'assets', 'catfood-tin.ico'),
+            icon: path.join(appRoot, 'assets', 'catfood-tin.ico'),
             frame: false,
             titleBarStyle: 'hidden',
             titleBarOverlay: false,
@@ -84,7 +85,7 @@ if (ownsInstance)
         });
         const { authorized, allowPermission } = createEditorIpcPolicy(
             window,
-            path.join(__dirname, 'dist', 'index.html'),
+            path.join(appRoot, 'dist', 'index.html'),
         );
         appWindow = window;
         window.once('closed', () => {
@@ -242,24 +243,24 @@ if (ownsInstance)
         ipcMain.handle('catfood:reveal-config', handleConfig(true));
         const debuggerRoot = app.isPackaged
             ? path.join(process.resourcesPath, 'local-debugger')
-            : __dirname;
-        const standaloneWorker = path.join(__dirname, 'output/standalone-luajit/luajit.exe');
+            : appRoot;
+        const standaloneWorker = path.join(appRoot, 'output/standalone-luajit/luajit.exe');
         const localLuaExecutable = app.isPackaged
             ? path.join(debuggerRoot, 'luajit.exe')
             : process.env.CATFOOD_LOCAL_LUAJIT ||
               (fs.existsSync(standaloneWorker)
                   ? standaloneWorker
-                  : path.join(__dirname, 'native/payload/build/luajit/src/luajit.exe'));
+                  : path.join(appRoot, 'native/payload/build/luajit/src/luajit.exe'));
         const localSandboxLauncher = app.isPackaged
             ? path.join(debuggerRoot, 'catfood-local-sandbox.exe')
-            : path.join(__dirname, 'local-sandbox/build/Release/catfood-local-sandbox.exe');
+            : path.join(appRoot, 'local-sandbox/build/Release/catfood-local-sandbox.exe');
         const localDebugger = createLocalDebugger({
             executable: localLuaExecutable,
             launcher: localSandboxLauncher,
             driver: path.join(debuggerRoot, 'local-debugger.lua'),
             bootstrap: app.isPackaged
                 ? path.join(debuggerRoot, 'bootstrap.lua')
-                : path.join(__dirname, 'native/payload/bootstrap.lua'),
+                : path.join(appRoot, 'native/payload/bootstrap.lua'),
             send: (record) => {
                 if (!window.isDestroyed() && !window.webContents.isDestroyed())
                     window.webContents.send('catfood:local-debug-event', record);
@@ -274,7 +275,7 @@ if (ownsInstance)
                           canceled: false,
                           filePaths: [
                               process.env.CATFOOD_SMOKE_SNAPSHOT ||
-                                  path.join(__dirname, 'tests/editor/fixtures/forge-snapshot.json'),
+                                  path.join(appRoot, 'tests/editor/fixtures/forge-snapshot.json'),
                           ],
                       }
                     : await dialog.showOpenDialog(window, {
@@ -724,7 +725,7 @@ if (ownsInstance)
         }
         window
             .loadFile(
-                path.join(__dirname, 'dist', 'index.html'),
+                path.join(appRoot, 'dist', 'index.html'),
                 smoke
                     ? {
                           query: {
@@ -879,7 +880,7 @@ if (ownsInstance)
                     await new Promise((resolve) => setTimeout(resolve, 300));
                     const image = await window.webContents.capturePage();
                     const previewRoot = path.join(
-                        app.isPackaged ? app.getPath('userData') : __dirname,
+                        app.isPackaged ? app.getPath('userData') : appRoot,
                         'output',
                         'previews',
                     );

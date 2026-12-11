@@ -30,7 +30,7 @@ The standalone Windows debugger requires its sandbox launcher. Build it with `np
 | `src/editor-preferences.mjs` | Editor settings validation |
 | `src/color-literals.mjs`, `src/color-picker.mjs` | Colors in the editor |
 | `src/style.css` | Renderer styles |
-| `workspace.cjs` | Local file persistence and history |
+| `app/workspace.cjs` | Local file persistence and history |
 | `scripts/` | Code quality and build integrity checks |
 
 ## Changes
