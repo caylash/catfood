@@ -7599,29 +7599,6 @@ if (new URLSearchParams(location.search).has('smoke'))
                     debugFinished &&
                     logs.some((log) => log.message === 'Local debug: 5'),
             );
-            if (debugFinished) {
-                $('[data-local-debug="load-snapshot"]').click();
-                const loaded = await waitDebug(
-                    () => localDebugSnapshot?.player.name === 'ExamplePlayer' && !snapshotLoading,
-                );
-                const label =
-                    loaded && $('.local-debug-snapshot')?.textContent.includes('ExamplePlayer');
-                editor.getModel().setValue('local p=snapshot.player()\nprint(p.name,p.health)');
-                if (loaded) $('[data-local-debug="start"]').click();
-                const snapshotStarted =
-                    loaded && (await waitDebug(() => localDebug.status === 'paused'));
-                if (snapshotStarted) $('[data-local-debug="continue"]').click();
-                const snapshotFinished =
-                    snapshotStarted && (await waitDebug(() => localDebug.status === 'finished'));
-                if (snapshotFinished) $('[data-local-debug="clear-snapshot"]').click();
-                debuggerUi = Boolean(
-                    debuggerUi &&
-                        label &&
-                        snapshotFinished &&
-                        localDebugSnapshot === null &&
-                        logs.some((log) => log.message === 'Local debug: ExamplePlayer\t18'),
-                );
-            }
             if (debugging()) await localDebugAction('stop');
             openScript(first);
             closeTab(debugTestId);

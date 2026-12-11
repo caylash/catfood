@@ -270,19 +270,11 @@ if (ownsInstance)
         ipcMain.handle('catfood:local-debug-snapshot-load', async (event) => {
             if (!authorized(event)) return { ok: false, error: 'Unauthorized request' };
             try {
-                const selection = smoke
-                    ? {
-                          canceled: false,
-                          filePaths: [
-                              process.env.CATFOOD_SMOKE_SNAPSHOT ||
-                                  path.join(appRoot, 'tests/editor/fixtures/forge-snapshot.json'),
-                          ],
-                      }
-                    : await dialog.showOpenDialog(window, {
-                          title: 'Load a Minecraft snapshot',
-                          properties: ['openFile'],
-                          filters: [{ name: 'Catfood snapshot', extensions: ['json'] }],
-                      });
+                const selection = await dialog.showOpenDialog(window, {
+                    title: 'Load a Minecraft snapshot',
+                    properties: ['openFile'],
+                    filters: [{ name: 'Catfood snapshot', extensions: ['json'] }],
+                });
                 if (selection.canceled || !selection.filePaths.length)
                     return { ok: false, cancelled: true };
                 const bytes = readBoundedFile(selection.filePaths[0], SNAPSHOT_LIMIT, 'Snapshot');

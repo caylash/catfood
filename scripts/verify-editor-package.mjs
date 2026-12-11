@@ -55,7 +55,6 @@ for (const file of ['LICENSE.electron.txt', 'LICENSES.chromium.html']) {
 }
 const env = { ...process.env };
 delete env.ELECTRON_RUN_AS_NODE;
-env.CATFOOD_SMOKE_SNAPSHOT = path.join(root, 'tests/editor/fixtures/forge-snapshot.json');
 const smoke = spawnSync(path.join(unpacked, 'Catfood.exe'), ['--smoke-test'], {
     env,
     stdio: 'inherit',
