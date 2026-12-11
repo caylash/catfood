@@ -50,7 +50,6 @@ Generated files, private Lua examples, and unrelated local experiments are kept 
 
 - [Catfood documentation](https://catfood.gitbook.io/catfood-docs)
 - [Contributing](CONTRIBUTING.md)
-- [Security](SECURITY.md)
 - [Third-party notices](THIRD_PARTY_NOTICES.md)
 - [Native source contracts](docs/native-source-contracts.md)
 - [Native source inventory](docs/native-source-inventory.json)
