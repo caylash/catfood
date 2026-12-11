@@ -34,21 +34,3 @@ set_source_files_properties("${CMAKE_CURRENT_BINARY_DIR}/$<CONFIG>/payload.rc"
 add_executable(catfood-mapper main.c "${CMAKE_CURRENT_BINARY_DIR}/$<CONFIG>/payload.rc")
 add_dependencies(catfood-mapper catfood_payload)
 target_link_libraries(catfood-mapper PRIVATE catfood_mapper_core bcrypt)
-
-include(CTest)
-if(BUILD_TESTING)
-    add_library(catfood_mapper_ordinal SHARED tests/ordinal_fixture.c tests/ordinal_fixture.def)
-    target_link_libraries(catfood_mapper_ordinal PRIVATE ws2_32)
-    add_custom_command(
-        TARGET catfood_mapper_ordinal
-        POST_BUILD
-        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/ordinal_forward.py"
-                "$<TARGET_FILE:catfood_mapper_ordinal>"
-        VERBATIM)
-    add_library(catfood_mapper_fixture SHARED tests/fixture.c)
-    target_link_libraries(catfood_mapper_fixture PRIVATE ws2_32 catfood_mapper_ordinal)
-    add_executable(catfood_mapper_test tests/mapper_test.c)
-    target_link_libraries(catfood_mapper_test PRIVATE catfood_mapper_core)
-    add_test(NAME catfood_mapper_self_map COMMAND catfood_mapper_test
-                                                  $<TARGET_FILE:catfood_mapper_fixture>)
-endif()

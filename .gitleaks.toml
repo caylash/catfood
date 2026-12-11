@@ -2,13 +2,6 @@
 useDefault = true
 
 [[rules]]
-id = "private-key"
-
-[[rules.allowlists]]
-description = "Public loopback HTTPS test fixture; identity recorded in its fixture README"
-paths = ['''(^|[/\\])native[/\\]payload[/\\]tests[/\\]fixtures[/\\]network-test-key\.pem$''']
-
-[[rules]]
 id = "generic-api-key"
 
 [[rules.allowlists]]

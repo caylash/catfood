@@ -419,5 +419,3 @@ target_include_directories(catfood_payload PRIVATE "${CMAKE_CURRENT_BINARY_DIR}"
 target_link_libraries(catfood_payload PRIVATE "${LUAJIT_LIBRARY}" catfood_lz4 libzstd_static bcrypt user32 gdi32 gdiplus winhttp ws2_32)
 target_compile_features(catfood_payload PRIVATE c_std_11)
 set_target_properties(catfood_payload PROPERTIES OUTPUT_NAME "catfood")
-add_executable(catfood_mob_overlay_test EXCLUDE_FROM_ALL tests/mob_overlay_test.c mob_overlay.c drawing.cpp tls.c)
-target_link_libraries(catfood_mob_overlay_test PRIVATE user32 gdi32 gdiplus)

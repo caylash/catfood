@@ -149,9 +149,7 @@ API 76 adds general block raycasting and terrain line-of-sight queries between s
 
 API 75 adds copied display settings, game-resource translations, and offline legacy formatting removal.
 
-API 74 adds event discovery/counts/bulk cleanup and velocity, air, absorption, maximum-health and sleeping changes. It also releases unused event baselines and retains only needed fields in player, inventory and sidebar-only snapshots. See the [API 74 GC and validation report](../../docs/event-api74-gc-validation.md).
 
-The [API 73 validation report](../../docs/event-api73-validation.md) records entity tests, isolated lifecycle stress and paired Lua fixture timings, including dense-workload memory pressure and the native/live checks still required.
 
 API 67 adds [LZ4/Zstandard frame compression](#compression) through the canonical `compression` module.
 
@@ -1111,22 +1109,6 @@ Load a compatible snapshot JSON file in **Problems → Load snapshot**. This nam
 - `snapshot.world_time()`, `snapshot.fps()`, and `snapshot.captured_at()` return the world clock, FPS, and capture timestamp in epoch milliseconds.
 
 Except for `available()`, functions return `nil` when no snapshot is imported.
-
-## Verification commands
-
-`npm run workspace:test` checks files, profile persistence/isolation, corruption recovery, quotas and blocked links across mapping profiles and menus. `npm run drawing:test` checks native pixels, opacity, curves, images, sized text, resource cleanup and mapped drawing lifetimes.
-
-`npm run network:test` checks real HTTP/HTTPS, TCP/UDP, partial data, cancellation, limits, loopback servers and runtime replacement across the mapped fixture clients. `node native/payload/tests/pipe-test.cjs --network --network-external` additionally checks a trusted public HTTPS endpoint. TLS fixtures are public test-only keys/certificates, not application credentials.
-
-`npm run scripts:test` exercises the actual [autoclicker](../../examples/autoclicker.lua) and [hotbar guardian](../../examples/hotbar-guardian.lua) chunks. Deterministic scenarios cover timing, paired intervals, focus/GUI/world/held-input gates, cancellation, stale-context recovery, exact typed-NBT comparisons, inventory changes and failures. Disposable JVM checks exercise real mapped controller attacks, NBT reads and hotbar selection across OneClient, named and vanilla/Lunar aliases. Only the fixture's missing Windows foreground window is substituted; game actions and inventory bindings remain native.
-
-The clicker uses Lua's RNG for its timing policies. Its configured CPS is a base-cycle target: Butterfly can add paired requests, and scheduled client calls add latency. It does not implement OS clicks, block mining, click audio or recorded timing profiles. Counters report dispatched requests, not damage or server acknowledgement. Known stale-context rejections skip the request and recheck gates; mapping failures and unexpected exceptions stop the script.
-
-The guardian compares exact registry labels and custom NBT, then rereads inventory state before selecting a replacement. The current API has no atomic compare-and-select action, so a later game/server update can still race selection. A player can briefly exist without a world; these examples initialize from mc.world and track world lifecycle events rather than treating mc.in_world alone as a world guarantee.
-
-The Lunar unlocker design depends on client-specific Java services, dynamic proxies and reversible object restoration. Catfood's copied-data Lua API has no Java reflection/proxy bridge, so that component cannot be faithfully transpiled into a working script today. Badlion does not expose Lunar's cosmetic services. Supporting it requires a native client adapter with script-owned teardown; no simulated unlocker is included.
-
-`npm test` runs editor, protocol, persistence, and desktop UI checks. `npm run native:test` builds the DLL and runs the complete disposable Java fixture matrix. `npm run registry:test` checks that cached members keep observing item/block registry replacement/updates, mod subclasses, virtual dispatch, live entity labels, malformed registrations and recovery across all three mappings. Individual scenarios remain available through `node native/payload/tests/pipe-test.cjs`, including `--runtime --json`, `--profile=lunar`, `--profile=named`, `--menu`, `--stall-tasks`, and `--changed-player`.
 
 ## Settings and localization
 

@@ -2,16 +2,13 @@
 
 ## Editor development
 
-Follow the [build prerequisites and installation commands](README.md#build-from-source). The editor checks do not require a running game.
+Follow the [build prerequisites and installation commands](README.md#build-from-source). The editor build does not require a running game.
 
 ```sh
-npm run test:editor
 npm run format:editor:check
 npm run notices:check
 npm run build
 ```
-
-See [Release checklist](docs/release-checklist.md) before publishing.
 
 Run `npm run format:editor` to format the maintained editor modules and their tests. Run `npm run notices:generate` after dependency updates.
 
@@ -34,7 +31,6 @@ The standalone Windows debugger requires its sandbox launcher. Build it with `np
 | `src/color-literals.mjs`, `src/color-picker.mjs` | Colors in the editor |
 | `src/style.css` | Renderer styles |
 | `workspace.cjs` | Local file persistence and history |
-| `tests/editor/` | Editor and security regression tests |
 | `scripts/` | Code quality and build integrity checks |
 
 ## Changes
@@ -47,4 +43,3 @@ The standalone Windows debugger requires its sandbox launcher. Build it with `np
 - Follow `.editorconfig` and the editor formatting check.
 - Preserve input validation and file ownership checks. Add regression tests when fixing bugs.
 - Keep unrelated changes out of a contribution.
-- Never include machine-specific configuration, credentials, personal scripts, audit files or generated builds. The private `examples/` tree and unrelated `native/badlion-quick/` project are local-only. Editor CI uses synthetic test fixtures under `tests/editor/fixtures/`; it does not require the private examples. The synthetic JSON fixture is test-only and is not included in distributed editor packages. Some legacy native development checks still depend on local scripts; these are not part of the clean-checkout editor CI gate.

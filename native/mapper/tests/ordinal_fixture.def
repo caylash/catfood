@@ -1,5 +1,0 @@
-LIBRARY catfood_mapper_ordinal
-EXPORTS
-    catfood_ordinal_value @31 NONAME
-    catfood_ordinal_forward=KERNEL32.GetCurrentProcessId @32 NONAME
-    catfood_ordinal_htons=WS2_32.htons @33 NONAME

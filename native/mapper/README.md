@@ -2,15 +2,12 @@
 
 This Windows x64 helper embeds `catfood.dll` as a Windows resource and maps it into an explicitly selected Java process. Catfood's payload statically links a pinned LuaJIT source copy.
 
-Build and run the isolated test:
+Build the mapper:
 
 ```powershell
 cmake -S native/mapper -B native/mapper/build -A x64
 cmake --build native/mapper/build --config Release
-ctest --test-dir native/mapper/build -C Release --output-on-failure
 ```
-
-The mapper test maps an inert DLL into its own process.
 
 To attach manually, run `native/mapper/build/Release/catfood-mapper.exe --pid <Minecraft Java PID>`. Its session key is printed once to stdout. `--dll <path>` overrides the embedded DLL for development. The mapper refuses a second mapping while its named pipe is active unless `--replace` is supplied. Replacement consumes the existing 32-byte session key from binary stdin, authenticates API 8 retirement, and waits for both old threads to exit before mapping. Keys are not placed in command-line arguments. It prints `CATFOOD_RETIRED <pid>` only after retirement is confirmed, followed by the new session line if mapping succeeds.
 
@@ -44,7 +41,7 @@ These formatters are development tools, not runtime dependencies.
 
 ## Before publication
 
-The root [release checklist](../../docs/release-checklist.md) tracks editor and native-source checks. Native notice locations are recorded in [third-party notices](../../THIRD_PARTY_NOTICES.md); the mapper still needs its own publication review:
+Native notice locations are recorded in [third-party notices](../../THIRD_PARTY_NOTICES.md); the mapper still needs its own publication review:
 
 - Confirm the contributor history and original revision, if available, for files carried over from the maintainer's earlier project. Their CC0 dedication is retained in [licenses/CC0-1.0.txt](licenses/CC0-1.0.txt).
 - Retain the root MIT license for Catfood's own code and the individual component licenses. Review the [native source inventory](../../docs/native-source-inventory.json) for unresolved origin evidence.

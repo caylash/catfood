@@ -24,14 +24,13 @@ From the root of a clean source checkout:
 ```powershell
 npm ci --ignore-scripts --no-audit
 node node_modules/electron/install.js
-npm run test:editor
 npm run build
 npm run luajit:build
 npm run sandbox:build
 npm start
 ```
 
-The editor's renderer and pure JavaScript tests can be built and run independently of the Windows debugger. The local debugger requires Windows; neither Minecraft nor Java is required for the standalone editor.
+The editor's renderer can be built independently of the Windows debugger. The local debugger requires Windows; neither Minecraft nor Java is required for the standalone editor.
 
 See [contributing](CONTRIBUTING.md) for the full verification and formatting commands.
 
@@ -40,7 +39,6 @@ See [contributing](CONTRIBUTING.md) for the full verification and formatting com
 | Directory | Purpose |
 | --- | --- |
 | `src/` | Renderer, styles, and editor modules |
-| `tests/editor/` | Editor and security regression tests |
 | `scripts/` | Build, license inventory, and development checks |
 | `local-sandbox/` | Standalone Windows debugger isolation |
 | `assets/` | Icons and fonts |
@@ -54,8 +52,7 @@ Generated files, private Lua examples, and unrelated local experiments are kept 
 - [Contributing](CONTRIBUTING.md)
 - [Security](SECURITY.md)
 - [Third-party notices](THIRD_PARTY_NOTICES.md)
-- [Release checklist](docs/release-checklist.md)
 - [Native source contracts](docs/native-source-contracts.md)
 - [Native source inventory](docs/native-source-inventory.json)
 
-Catfood's original code uses the [MIT license](LICENSE). Third-party components retain their individual licenses and notices. See the release checklist for unresolved source-provenance checks before publication.
+Catfood's original code uses the [MIT license](LICENSE). Third-party components retain their individual licenses and notices. See the native source inventory for unresolved provenance checks.
