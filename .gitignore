@@ -28,6 +28,9 @@ dist/
 /preview*.png
 
 # Machine-specific configuration and logs
+/.vscode/settings.json
+/assets/icon-preview.png
+/assets/tin-preview.png
 .env
 .env.*
 !.env.example
