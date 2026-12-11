@@ -257,7 +257,9 @@ if (ownsInstance)
         const localDebugger = createLocalDebugger({
             executable: localLuaExecutable,
             launcher: localSandboxLauncher,
-            driver: path.join(debuggerRoot, 'local-debugger.lua'),
+            driver: app.isPackaged
+                ? path.join(debuggerRoot, 'local-debugger.lua')
+                : path.join(__dirname, 'local-debugger.lua'),
             bootstrap: app.isPackaged
                 ? path.join(debuggerRoot, 'bootstrap.lua')
                 : path.join(appRoot, 'native/payload/bootstrap.lua'),

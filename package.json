@@ -60,7 +60,7 @@
     ],
     "extraResources": [
       {
-        "from": "local-debugger.lua",
+        "from": "app/local-debugger.lua",
         "to": "local-debugger/local-debugger.lua"
       },
       {
