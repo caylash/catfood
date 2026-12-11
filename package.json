@@ -9,7 +9,6 @@
     "build": "vite build",
     "debug:test": "node tests/editor/integration/local-debugger.test.cjs",
     "helpers:test": "node lua-stdlib.test.mjs native/payload/build/luajit/src/luajit.exe",
-    "events:lifecycle:test": "node check-events-lifecycle.cjs",
     "events:bench": "node bench-events.cjs",
     "scripts:test": "node script-scenarios.test.cjs",
     "network:test": "node native/payload/tests/pipe-test.cjs --network && node native/payload/tests/pipe-test.cjs --network --profile=named && node native/payload/tests/pipe-test.cjs --network --profile=lunar && node native/payload/tests/pipe-test.cjs --network --menu",

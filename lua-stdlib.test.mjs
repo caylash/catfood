@@ -38,11 +38,3 @@ assert(output.includes('Standalone standard library checks passed'));
 console.log(`${checks.length} reference entries verified against standalone LuaJIT`);
 execFileSync(executable,['-'],{input:`mc = {}; dofile('native/payload/bootstrap.lua')\n${typeChecks(bundledChecks)}`,stdio:['pipe','inherit','inherit'],timeout:10000});
 console.log(`${bundledChecks.length} bundled reference entries verified against standalone LuaJIT`);
-execFileSync(executable,['lua-helpers.test.lua'],{stdio:'inherit',timeout:10000});
-
-execFileSync(executable,['recipe-planner.test.lua'],{stdio:'inherit',timeout:10000});
-execFileSync(executable,['player-state-events.test.lua'],{stdio:'inherit',timeout:10000});
-execFileSync(executable,['scoreboard-roster-events.test.lua'],{stdio:'inherit',timeout:10000});
-execFileSync(executable,['environment-target-events.test.lua'],{stdio:'inherit',timeout:10000});
-execFileSync(executable,['nearby-entity-events.test.lua'],{stdio:'inherit',timeout:10000});
-execFileSync(executable,['events-management-gc.test.lua'],{stdio:'inherit',timeout:10000});

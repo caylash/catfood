@@ -16,7 +16,7 @@ Payload copies remain independent. Values deliberately held by a script remain i
 
 ## GC regression checks
 
-`npm run helpers:test` includes `events-management-gc.test.lua`. It verifies discovery/counter copy isolation, five new state payloads, bulk cleanup/re-registration during delivery, and weak-reference collection of:
+The historical Lua GC regression test verified discovery/counter copy isolation, five new state payloads, bulk cleanup/re-registration during delivery, and weak-reference collection of:
 
 - Unused objectives/teams with a sidebar-only listener.
 - Unused inventory/armor with a held-item-only listener.
@@ -29,7 +29,7 @@ Machine-readable result: `events-gc-api74.json`.
 
 ## Lifecycle stress
 
-`npm run events:lifecycle:test` passed 12,000 modeled run lifecycles across three fresh processes, including 2,400 expected query/callback failures. Groups of eight simultaneously active fixtures verify isolation. Repeated cases now include the five new player events, subscription stats and bulk clear. Allocation rollback, once-only shutdown, quota reuse, foreign handles and weak-reference collection are also checked.
+The historical lifecycle test passed 12,000 modeled run lifecycles across three fresh processes, including 2,400 expected query/callback failures. Groups of eight simultaneously active fixtures verify isolation. Repeated cases now include the five new player events, subscription stats and bulk clear. Allocation rollback, once-only shutdown, quota reuse, foreign handles and weak-reference collection are also checked.
 
 Retired Lua heap was flat at 65.579 KiB within the first process; all samples passed the explicit 256 KiB variation allowance. Modeled bridge opens/closes balanced in every process.
 
