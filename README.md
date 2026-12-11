@@ -2,6 +2,8 @@
 
 Desktop Lua and JSON editor built with Electron, Monaco, and Vite. The original Catfood source is licensed under the [MIT License](licenses/LICENSE).
 
+![Catfood IDE showing a Lua script](assets/ide-screenshot.png)
+
 ## Editor features
 
 - Lua completions, diagnostics, formatting, and symbol navigation.
