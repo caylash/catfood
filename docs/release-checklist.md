@@ -20,7 +20,8 @@ From a clean Windows checkout with the prerequisites in [README](../README.md):
 ```powershell
 npm ci --ignore-scripts --no-audit
 node node_modules/electron/install.js
-npm run release:editor:check
+npm run test:editor
+npm run build
 npm run package:editor:win
 npm run verify:editor-package
 ```

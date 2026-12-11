@@ -11,15 +11,11 @@ npm run notices:check
 npm run build
 ```
 
-CI runs these checks on Windows, checks editor build reproducibility, and audits dependencies and Git history for secrets. See [Release checklist](docs/release-checklist.md) before publishing.
-
-Run `npm run release:editor:check` for the full local editor gate.
-
-`npm run test:packaging` packages a small fixture and checks archive and file-matching compatibility. See [packaging dependencies](docs/packaging-dependencies.md) for the pinned transitive updates.
+See [Release checklist](docs/release-checklist.md) before publishing.
 
 Run `npm run format:editor` to format the maintained editor modules and their tests. Run `npm run notices:generate` after dependency updates.
 
-The standalone Windows debugger requires its sandbox launcher. Build it with `npm run sandbox:build` and build the pinned standalone LuaJIT worker with `npm run luajit:build`; run `npm run sandbox:test` and `npm run debug:test`. For the optional Windows ZIP, run `npm run package:editor:win` followed by `npm run verify:editor-package`.
+The standalone Windows debugger requires its sandbox launcher. Build it with `npm run sandbox:build` and build the pinned standalone LuaJIT worker with `npm run luajit:build`. For the optional Windows ZIP, run `npm run package:editor:win` followed by `npm run verify:editor-package`.
 
 ## Code layout
 
@@ -39,7 +35,6 @@ The standalone Windows debugger requires its sandbox launcher. Build it with `np
 | `src/style.css` | Renderer styles |
 | `workspace.cjs` | Local file persistence and history |
 | `tests/editor/` | Editor and security regression tests |
-| `tests/editor/integration/` | Standalone debugger and sandbox integration tests |
 | `scripts/` | Code quality and build integrity checks |
 
 ## Changes

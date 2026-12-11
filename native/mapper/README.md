@@ -10,11 +10,7 @@ cmake --build native/mapper/build --config Release
 ctest --test-dir native/mapper/build -C Release --output-on-failure
 ```
 
-The mapper test maps an inert DLL into its own process. The end-to-end payload test starts a temporary Java process:
-
-```powershell
-node native/payload/tests/pipe-test.cjs
-```
+The mapper test maps an inert DLL into its own process.
 
 To attach manually, run `native/mapper/build/Release/catfood-mapper.exe --pid <Minecraft Java PID>`. Its session key is printed once to stdout. `--dll <path>` overrides the embedded DLL for development. The mapper refuses a second mapping while its named pipe is active unless `--replace` is supplied. Replacement consumes the existing 32-byte session key from binary stdin, authenticates API 8 retirement, and waits for both old threads to exit before mapping. Keys are not placed in command-line arguments. It prints `CATFOOD_RETIRED <pid>` only after retirement is confirmed, followed by the new session line if mapping succeeds.
 
