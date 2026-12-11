@@ -44,7 +44,7 @@
     },
     "files": [
       "dist/**",
-      "splash.html",
+      "scripts/splash.html",
       "assets/catfood-tin.ico",
       "assets/fonts/*-LICENSE.txt",
       "app/main.cjs",

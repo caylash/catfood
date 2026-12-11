@@ -27,6 +27,6 @@ const occurrenceRaceFix = {
 
 export default defineConfig({
     base: './',
-    build: { target: 'es2022' },
+    build: { target: 'es2022', rolldownOptions: { input: 'scripts/index.html' } },
     plugins: [occurrenceRaceFix],
 });

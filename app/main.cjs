@@ -55,7 +55,7 @@ if (ownsInstance)
                 if (!splash.isDestroyed()) splash.show();
             });
             splashLoaded = splash
-                .loadFile(path.join(appRoot, 'splash.html'), {
+                .loadFile(path.join(appRoot, 'scripts', 'splash.html'), {
                     query: { version: app.getVersion() },
                 })
                 .catch((error) => {
@@ -85,7 +85,7 @@ if (ownsInstance)
         });
         const { authorized, allowPermission } = createEditorIpcPolicy(
             window,
-            path.join(appRoot, 'dist', 'index.html'),
+            path.join(appRoot, 'dist', 'scripts', 'index.html'),
         );
         appWindow = window;
         window.once('closed', () => {
@@ -719,7 +719,7 @@ if (ownsInstance)
         }
         window
             .loadFile(
-                path.join(appRoot, 'dist', 'index.html'),
+                path.join(appRoot, 'dist', 'scripts', 'index.html'),
                 smoke
                     ? {
                           query: {
