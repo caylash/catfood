@@ -11,7 +11,7 @@ def locate(kind):
         return Path(override).resolve()
     artifact = 'lwjgl' if kind == 'jar' else 'lwjgl-platform'
     filename = 'lwjgl-2.9.3.jar' if kind == 'jar' else 'lwjgl-platform-2.9.3-natives-windows.jar'
-    for root in [Path.home()/'.gradle/caches', Path(__file__).resolve().parents[2]/'forge-api/.gradle-home/caches']:
+    for root in [Path.home()/'.gradle/caches']:
         matches = list((root/'modules-2/files-2.1/org.lwjgl.lwjgl'/artifact/'2.9.3').glob('*/'+filename))
         if matches:
             return matches[0].resolve()

@@ -1102,7 +1102,7 @@ The editor knows the result fields of player snapshots, inventory items, positio
 
 ## Imported Forge snapshots (local debugger only)
 
-The optional `forge-api/` mod exports read-only, user-requested snapshots from single-player Minecraft 1.8.9. Load the JSON file in **Problems → Load snapshot**. This namespace is not the live `mc` API: it reads captured data only, and returns a fresh copy of tables so scripts cannot modify the stored snapshot.
+Load a compatible snapshot JSON file in **Problems → Load snapshot**. This namespace is not the live `mc` API: it reads captured data only, and returns a fresh copy of tables so scripts cannot modify the stored snapshot.
 
 - `snapshot.available()` indicates whether a snapshot was imported.
 - `snapshot.data()`, `snapshot.player()`, `snapshot.position()`, `snapshot.rotation()` and `snapshot.experience()` return captured records.
@@ -1110,7 +1110,7 @@ The optional `forge-api/` mod exports read-only, user-requested snapshots from s
 - `snapshot.inventory()` returns occupied `{slot,name,count,damage}` entries; `snapshot.inventory_slot(slot)` returns one item from slot 0–35; `snapshot.held_item()` returns the item selected at capture.
 - `snapshot.world_time()`, `snapshot.fps()`, and `snapshot.captured_at()` return the world clock, FPS, and capture timestamp in epoch milliseconds.
 
-Except for `available()`, functions return `nil` when no snapshot is imported. See `examples/snapshot-report.lua` and `forge-api/README.md`.
+Except for `available()`, functions return `nil` when no snapshot is imported.
 
 ## Verification commands
 

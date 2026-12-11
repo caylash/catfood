@@ -6,10 +6,7 @@ dist/
 /native/mapper/build/
 /native/payload/build/
 /local-sandbox/build/
-/forge-api/.gradle/
-/forge-api/.gradle-home/
-/forge-api/.toolchain/
-/forge-api/build/
+/forge-api/
 
 # Private examples and unrelated local projects (never publish)
 /examples/
