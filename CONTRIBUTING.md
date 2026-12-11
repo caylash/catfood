@@ -12,7 +12,7 @@ npm run build
 
 Run `npm run format:editor` to format the maintained editor modules and their tests. Run `npm run notices:generate` after dependency updates.
 
-The standalone Windows debugger requires its sandbox launcher. Build it with `npm run sandbox:build` and build the pinned standalone LuaJIT worker with `npm run luajit:build`. For the optional Windows ZIP, run `npm run package:editor:win` followed by `npm run verify:editor-package`.
+The standalone Windows debugger requires its sandbox launcher. Build it with `npm run sandbox:build` and build the pinned standalone LuaJIT worker with `npm run luajit:build`.
 
 ## Code layout
 
