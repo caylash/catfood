@@ -12,6 +12,10 @@ Desktop Lua and JSON editor built with Electron, Monaco, and Vite. The original 
 - Local Lua debugger with Windows process isolation.
 - Optional MCP editor context and reviewed edit proposals.
 
+The local debugger can pause a script and inspect its variables:
+
+![Catfood debugger paused on a Lua script](assets/debugger-screenshot.png)
+
 ## Build from source
 
 Catfood must be built from source.
