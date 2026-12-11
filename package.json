@@ -1,0 +1,150 @@
+{
+  "name": "catfood-ui",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "description": "Catfood desktop Lua editor",
+  "main": "main.cjs",
+  "scripts": {
+    "build": "vite build",
+    "debug:test": "node tests/editor/integration/local-debugger.test.cjs",
+    "helpers:test": "node lua-stdlib.test.mjs native/payload/build/luajit/src/luajit.exe",
+    "events:lifecycle:test": "node check-events-lifecycle.cjs",
+    "events:bench": "node bench-events.cjs",
+    "scripts:test": "node script-scenarios.test.cjs",
+    "network:test": "node native/payload/tests/pipe-test.cjs --network && node native/payload/tests/pipe-test.cjs --network --profile=named && node native/payload/tests/pipe-test.cjs --network --profile=lunar && node native/payload/tests/pipe-test.cjs --network --menu",
+    "workspace:test": "node native/payload/tests/pipe-test.cjs --workspace && node native/payload/tests/pipe-test.cjs --workspace --profile=named && node native/payload/tests/pipe-test.cjs --workspace --profile=lunar && node native/payload/tests/pipe-test.cjs --workspace --menu",
+    "drawing:test": "node native/payload/tests/esp-tests.cjs && node native/payload/tests/pipe-test.cjs --drawing && node native/payload/tests/pipe-test.cjs --drawing --profile=named && node native/payload/tests/pipe-test.cjs --drawing --profile=lunar && node native/payload/tests/pipe-test.cjs --drawing --menu",
+    "packets:test": "node native/payload/tests/pipe-test.cjs --packets && node native/payload/tests/pipe-test.cjs --packets --profile=named && node native/payload/tests/pipe-test.cjs --packets --profile=lunar && node native/payload/tests/pipe-test.cjs --packets --menu",
+    "events:test": "node native/payload/tests/pipe-test.cjs --player-events && node native/payload/tests/pipe-test.cjs --player-events --profile=named && node native/payload/tests/pipe-test.cjs --player-events --profile=lunar && node native/payload/tests/pipe-test.cjs --player-events --menu",
+    "recipes:test": "node native/payload/tests/pipe-test.cjs --recipes && node native/payload/tests/pipe-test.cjs --recipes --profile=named && node native/payload/tests/pipe-test.cjs --recipes --profile=lunar && node native/payload/tests/pipe-test.cjs --recipes --menu",
+    "fonts:test": "node native/payload/tests/pipe-test.cjs --fonts && node native/payload/tests/pipe-test.cjs --fonts --profile=named && node native/payload/tests/pipe-test.cjs --fonts --profile=lunar && node native/payload/tests/pipe-test.cjs --fonts --menu && node native/payload/tests/pipe-test.cjs --fonts --missing-game && node native/payload/tests/pipe-test.cjs --fonts --stall-tasks",
+    "icons:test": "node native/payload/tests/pipe-test.cjs --icons && node native/payload/tests/pipe-test.cjs --icons --profile=named && node native/payload/tests/pipe-test.cjs --icons --profile=lunar && node native/payload/tests/pipe-test.cjs --icons --menu && node native/payload/tests/pipe-test.cjs --icons --missing-game && node native/payload/tests/pipe-test.cjs --icons --stall-tasks",
+    "raycast:test": "node native/payload/tests/pipe-test.cjs --raycast && node native/payload/tests/pipe-test.cjs --raycast --profile=named && node native/payload/tests/pipe-test.cjs --raycast --profile=lunar && node native/payload/tests/pipe-test.cjs --raycast --menu && node native/payload/tests/pipe-test.cjs --raycast --missing-game && node native/payload/tests/pipe-test.cjs --raycast --stall-tasks",
+    "display:test": "node native/payload/tests/pipe-test.cjs --display && node native/payload/tests/pipe-test.cjs --display --profile=named && node native/payload/tests/pipe-test.cjs --display --profile=lunar && node native/payload/tests/pipe-test.cjs --display --menu && node native/payload/tests/pipe-test.cjs --display --missing-game && node native/payload/tests/pipe-test.cjs --display --stall-tasks",
+    "connection:test": "node native/payload/tests/pipe-test.cjs --connection && node native/payload/tests/pipe-test.cjs --connection --profile=named && node native/payload/tests/pipe-test.cjs --connection --profile=lunar && node native/payload/tests/pipe-test.cjs --connection --menu",
+    "target:test": "node native/payload/tests/target-details-tests.cjs",
+    "scoreboard:test": "node native/payload/tests/pipe-test.cjs --scoreboard && node native/payload/tests/pipe-test.cjs --scoreboard --profile=named && node native/payload/tests/pipe-test.cjs --scoreboard --profile=lunar && node native/payload/tests/pipe-test.cjs --scoreboard --menu",
+    "chat:test": "node native/payload/tests/pipe-test.cjs --chat && node native/payload/tests/pipe-test.cjs --chat --profile=named && node native/payload/tests/pipe-test.cjs --chat --profile=lunar && node native/payload/tests/pipe-test.cjs --chat --menu",
+    "profiling:test": "node native/payload/tests/pipe-test.cjs --profiling --managed && node native/payload/tests/pipe-test.cjs --profiling --managed --profile=named && node native/payload/tests/pipe-test.cjs --profiling --managed --profile=lunar && node native/payload/tests/pipe-test.cjs --profiling --missing-game",
+    "compression:test": "node native/payload/tests/pipe-test.cjs --compression && node native/payload/tests/pipe-test.cjs --compression --missing-game",
+    "data:test": "node native/payload/tests/pipe-test.cjs --data && node native/payload/tests/pipe-test.cjs --data --missing-game",
+    "input:test": "node native/payload/tests/pipe-test.cjs --input-api && node native/payload/tests/pipe-test.cjs --input-api --profile=named && node native/payload/tests/pipe-test.cjs --input-api --profile=lunar && node native/payload/tests/pipe-test.cjs --input-api --menu",
+    "resources:test": "node native/payload/tests/pipe-test.cjs --resources && node native/payload/tests/pipe-test.cjs --resources --profile=named && node native/payload/tests/pipe-test.cjs --resources --profile=lunar && node native/payload/tests/pipe-test.cjs --resources --menu",
+    "registry:test": "node native/payload/tests/registry-tests.cjs",
+    "snapshot:test": "node tests/editor/forge-snapshot.test.cjs",
+    "esp:test": "npm run native:build && node native/payload/tests/esp-tests.cjs",
+    "native:build": "cmake -S native/mapper -B native/mapper/build -G \"Visual Studio 17 2022\" -A x64 && cmake --build native/mapper/build --config Release --target catfood-mapper",
+    "native:test": "npm run native:build && node native/payload/tests/all-tests.cjs && npm run registry:test",
+    "package:win": "npm run native:build && npm run build && electron-builder --win portable --x64 --publish never",
+    "start": "npm run build && node launch.cjs",
+    "test": "node tests/editor/editor-shortcuts.test.mjs && node tests/editor/editor-preferences.test.mjs && node tests/editor/color-literals.test.mjs && node tests/editor/editor-tools.test.mjs && node tests/editor/lua-intelligence.test.mjs && node tests/editor/runtime-output.test.mjs && node managed-protocol.test.cjs && node tests/editor/profiling.test.mjs && node profiling-runtime.test.cjs && node runtime.test.cjs && node tests/editor/mcp-bridge.test.cjs && node tests/editor/workspace.test.cjs && node tests/editor/workspace-tree.test.mjs && npm run build && node launch.cjs --smoke-test",
+    "format:editor": "prettier --write \"src/*.{js,mjs,css}\" main.cjs preload.cjs launch.cjs forge-snapshot.cjs workspace.cjs mcp-bridge.cjs mcp-server.cjs local-debugger.cjs editor-ipc-policy.cjs vite.config.mjs \"scripts/*.mjs\" \"tests/editor/**/*.test.{mjs,cjs}\" \"tests/packaging/*.test.cjs\" \"vendor/temp-cleanup/*.{cjs,json}\" electron-builder.editor.json",
+    "format:editor:check": "prettier --check \"src/*.{js,mjs,css}\" main.cjs preload.cjs launch.cjs forge-snapshot.cjs workspace.cjs mcp-bridge.cjs mcp-server.cjs local-debugger.cjs editor-ipc-policy.cjs vite.config.mjs \"scripts/*.mjs\" \"tests/editor/**/*.test.{mjs,cjs}\" \"tests/packaging/*.test.cjs\" \"vendor/temp-cleanup/*.{cjs,json}\" electron-builder.editor.json",
+    "test:editor": "npm run check:editor:loops && node --test \"tests/editor/*.test.*\"",
+    "check:editor:loops": "node scripts/check-editor-loops.mjs src/main.js \"src/*.mjs\" workspace.cjs mcp-bridge.cjs local-debugger.cjs editor-ipc-policy.cjs vite.config.mjs \"scripts/*.mjs\" \"tests/editor/**/*.test.*\" \"tests/packaging/*.test.cjs\" \"vendor/temp-cleanup/*.cjs\"",
+    "sandbox:build": "cmake -S local-sandbox -B local-sandbox/build -G \"Visual Studio 17 2022\" -A x64 && cmake --build local-sandbox/build --config Release --target catfood-local-sandbox",
+    "sandbox:test": "node tests/editor/integration/local-sandbox.test.cjs",
+    "verify:editor-build": "npm run build && node scripts/editor-build-integrity.mjs --write && npm run build && node scripts/editor-build-integrity.mjs --verify",
+    "release:editor:check": "npm run format:editor:check && npm run notices:check && npm run test:editor && npm run verify:editor-build && npm run sandbox:build && npm run luajit:build && npm run sandbox:test && npm run debug:test && node launch.cjs --smoke-test && npm run test:packaging && npm run audit:dependencies",
+    "test:packaging": "node --test \"tests/packaging/*.test.cjs\"",
+    "audit:dependencies": "npm audit --audit-level=low",
+    "notices:generate": "node scripts/npm-notices.mjs --write",
+    "notices:check": "node scripts/npm-notices.mjs --check",
+    "luajit:build": "node scripts/build-editor-luajit.mjs",
+    "package:editor:win": "npm run build && npm run sandbox:build && npm run luajit:build && npm run notices:check && electron-builder --config electron-builder.editor.json --win zip --x64 --publish never",
+    "verify:editor-package": "node scripts/verify-editor-package.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "acorn": "8.15.0",
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0",
+    "luaparse": "^0.3.1",
+    "monaco-editor": "^0.58.0",
+    "prettier": "3.6.2",
+    "vite": "^8.4.1",
+    "rimraf": "file:vendor/temp-cleanup"
+  },
+  "build": {
+    "appId": "com.catfood.editor",
+    "productName": "Catfood",
+    "asar": true,
+    "compression": "normal",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "splash.html",
+      "assets/catfood-tin.ico",
+      "assets/fonts/*-LICENSE.txt",
+      "main.cjs",
+      "preload.cjs",
+      "runtime.cjs",
+      "local-debugger.cjs",
+      "forge-snapshot.cjs",
+      "managed-protocol.cjs",
+      "workspace.cjs",
+      "mcp-bridge.cjs",
+      "mcp-server.cjs",
+      "editor-ipc-policy.cjs"
+    ],
+    "extraResources": [
+      {
+        "from": "local-debugger.lua",
+        "to": "local-debugger/local-debugger.lua"
+      },
+      {
+        "from": "native/payload/bootstrap.lua",
+        "to": "local-debugger/bootstrap.lua"
+      },
+      {
+        "from": "native/payload/build/luajit/src/luajit.exe",
+        "to": "local-debugger/luajit.exe"
+      },
+      {
+        "from": "native/mapper/build/Release/catfood-mapper.exe",
+        "to": "catfood-mapper.exe"
+      },
+      {
+        "from": "native/payload/third_party/lz4/lib/LICENSE",
+        "to": "licenses/LZ4.txt"
+      },
+      {
+        "from": "native/payload/third_party/zstd/LICENSE",
+        "to": "licenses/Zstandard.txt"
+      },
+      {
+        "from": "local-sandbox/build/Release/catfood-local-sandbox.exe",
+        "to": "local-debugger/catfood-local-sandbox.exe"
+      }
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "assets/catfood-tin.ico"
+    },
+    "portable": {
+      "artifactName": "Catfood-${version}-portable.exe"
+    }
+  },
+  "overrides": {
+    "monaco-editor": {
+      "dompurify": "3.5.1"
+    },
+    "tar": "8.1.7",
+    "minimatch@>=7": "11.0.12",
+    "node-gyp": "13.2.0",
+    "@electron/asar": "4.3.4",
+    "glob@>=14": "14.0.9",
+    "temp": {
+      "rimraf": "$rimraf"
+    }
+  },
+  "engines": {
+    "node": ">=24.20.0 <25"
+  }
+}

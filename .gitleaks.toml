@@ -1,0 +1,19 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "private-key"
+
+[[rules.allowlists]]
+description = "Public loopback HTTPS test fixture; identity recorded in its fixture README"
+paths = ['''(^|[/\\])native[/\\]payload[/\\]tests[/\\]fixtures[/\\]network-test-key\.pem$''']
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Two upstream xxHash SIMD shift expressions verified against the pinned source archive"
+condition = "AND"
+paths = ['''(^|[/\\])native[/\\]payload[/\\]third_party[/\\]zstd[/\\]lib[/\\]common[/\\]xxhash\.h$''']
+regexTarget = "line"
+regexes = ['''^\s*__m512i const data_key_(lo|hi)\s*=\s*_mm512_srli_epi64\s*\(data_key,\s*32\);\s*$''']

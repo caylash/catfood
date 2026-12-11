@@ -1,0 +1,75 @@
+{
+  "appId": "com.catfood.editor",
+  "productName": "Catfood",
+  "asar": true,
+  "compression": "normal",
+  "directories": {
+    "output": "release/editor"
+  },
+  "npmRebuild": false,
+  "files": [
+    "dist/**",
+    "splash.html",
+    "assets/catfood-tin.ico",
+    "assets/fonts/*-LICENSE.txt",
+    "main.cjs",
+    "preload.cjs",
+    "runtime.cjs",
+    "local-debugger.cjs",
+    "forge-snapshot.cjs",
+    "managed-protocol.cjs",
+    "workspace.cjs",
+    "mcp-bridge.cjs",
+    "mcp-server.cjs",
+    "editor-ipc-policy.cjs"
+  ],
+  "extraResources": [
+    {
+      "from": "local-debugger.lua",
+      "to": "local-debugger/local-debugger.lua"
+    },
+    {
+      "from": "native/payload/bootstrap.lua",
+      "to": "local-debugger/bootstrap.lua"
+    },
+    {
+      "from": "output/standalone-luajit/luajit.exe",
+      "to": "local-debugger/luajit.exe"
+    },
+    {
+      "from": "local-sandbox/build/Release/catfood-local-sandbox.exe",
+      "to": "local-debugger/catfood-local-sandbox.exe"
+    },
+    {
+      "from": "LICENSE",
+      "to": "licenses/Catfood-MIT.txt"
+    },
+    {
+      "from": "THIRD_PARTY_NOTICES.md",
+      "to": "licenses/THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "from": "docs/npm-runtime-notices.txt",
+      "to": "licenses/npm-runtime-notices.txt"
+    },
+    {
+      "from": "docs/npm-dependency-licenses.md",
+      "to": "licenses/npm-dependency-licenses.md"
+    },
+    {
+      "from": "native/payload/third_party/LuaJIT/COPYRIGHT",
+      "to": "licenses/LuaJIT.txt"
+    },
+    {
+      "from": "assets/fonts",
+      "to": "licenses/fonts",
+      "filter": ["*-LICENSE.txt"]
+    }
+  ],
+  "win": {
+    "target": "zip",
+    "icon": "assets/catfood-tin.ico",
+    "signExecutable": false,
+    "artifactName": "Catfood-${version}-editor-win-x64.zip"
+  }
+}

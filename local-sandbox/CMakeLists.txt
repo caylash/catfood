@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.20)
+project(catfood_local_sandbox LANGUAGES CXX)
+
+add_executable(catfood-local-sandbox launcher.cpp)
+target_compile_features(catfood-local-sandbox PRIVATE cxx_std_17)
+target_compile_definitions(catfood-local-sandbox PRIVATE UNICODE _UNICODE WIN32_LEAN_AND_MEAN NOMINMAX)
+target_link_libraries(catfood-local-sandbox PRIVATE userenv advapi32)
+if(MSVC)
+    target_compile_options(catfood-local-sandbox PRIVATE /W4 /sdl)
+    set_property(TARGET catfood-local-sandbox PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()

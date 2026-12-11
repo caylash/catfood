@@ -1,0 +1,38 @@
+# Dependencies and generated output
+node_modules/
+dist/
+/release/
+/output/
+/native/mapper/build/
+/native/payload/build/
+/local-sandbox/build/
+/forge-api/.gradle/
+/forge-api/.gradle-home/
+/forge-api/.toolchain/
+/forge-api/build/
+
+# Private examples and unrelated local projects (never publish)
+/examples/
+/native/badlion-quick/
+/scripts/format-examples.mjs
+
+# Local investigation and scratch files (not project sources)
+/analysis/
+/audit_target/
+/audit_*
+/black-cat/
+/forensics/
+/target.lua
+/Badlion-Quick-Effects.exe
+/launch-forensics.cmd
+/preview*.png
+
+# Machine-specific configuration and logs
+.env
+.env.*
+!.env.example
+*.log
+*.dmp
+*.tsbuildinfo
+.DS_Store
+Thumbs.db

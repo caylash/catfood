@@ -1,0 +1,29 @@
+name: Native source style
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  formatting:
+    runs-on: windows-2022
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install pinned source formatters
+        run: python -m pip install --disable-pip-version-check -r native/mapper/requirements-format.txt
+      - name: Check C and header formatting
+        shell: pwsh
+        run: |
+          $formatter = python -c "import clang_format; print(clang_format.get_executable('clang-format'))"
+          $sources = Get-ChildItem -Path native/mapper/*.c,native/mapper/*.h,native/mapper/tests/*.c
+          & $formatter --dry-run --Werror $sources.FullName
+      - name: Check Python formatting
+        run: python -m black --check --line-length 100 native/mapper/embed_loader_worker.py native/mapper/tests/ordinal_forward.py
+      - name: Check CMake formatting
+        run: python -m cmakelang.format --check --line-width 100 --tab-size 4 native/mapper/CMakeLists.txt

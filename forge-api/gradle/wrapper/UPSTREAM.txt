@@ -1,0 +1,6 @@
+Wrapper: Gradle 2.5
+Requested distribution: Gradle 2.7, as configured in gradle-wrapper.properties
+Wrapper SHA256: 718d7b25ea60b357fc4cb2212ce10b3f03dfd0e6fe5f23f565b15553ec46bb7e
+Checksum source: https://gradle.org/release-checksums/
+License: ../../licenses/Gradle-LICENSE.txt
+Notice: ../../licenses/Gradle-NOTICE.txt

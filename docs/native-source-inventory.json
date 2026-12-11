@@ -1,0 +1,49 @@
+{
+  "components": [
+    {
+      "component": "LuaJIT",
+      "version": "2.1 rolling",
+      "source": "https://github.com/LuaJIT/LuaJIT",
+      "commit": "2a8e017ef1ece6a95b983ffca073d30609dce7c4",
+      "license_files": [
+        "native/payload/third_party/LuaJIT/COPYRIGHT"
+      ],
+      "changes": "CRLF/LF line endings only."
+    },
+    {
+      "component": "lz4",
+      "version": "1.10.0",
+      "source": "https://github.com/lz4/lz4",
+      "commit": "ebb370ca83af193212df4dcbadcc5d87bc0de2f0",
+      "license_files": [
+        "native/payload/third_party/lz4/LICENSE",
+        "native/payload/third_party/lz4/lib/LICENSE"
+      ]
+    },
+    {
+      "component": "zstd",
+      "version": "1.5.7",
+      "source": "https://github.com/facebook/zstd",
+      "commit": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+      "license_files": [
+        "native/payload/third_party/zstd/LICENSE",
+        "native/payload/third_party/zstd/COPYING"
+      ]
+    },
+    {
+      "component": "Mapper portions carried over from the maintainer's earlier project",
+      "license": "CC0-1.0",
+      "commit": null,
+      "license_files": [
+        "native/mapper/licenses/CC0-1.0.txt"
+      ],
+      "files": [
+        "native/mapper/catfood_mapper.c",
+        "native/mapper/pe_checked.h",
+        "native/mapper/loader_list_shared.h",
+        "native/mapper/loader_list_worker.c"
+      ],
+      "note": "Origin reported by maintainer; exact earlier revision and contributor history unverified."
+    }
+  ]
+}

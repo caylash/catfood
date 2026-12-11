@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict');
+const {startPacket,pollPacket,parseStart,parsePoll}=require('./managed-protocol.cjs');
+const packet=startPacket(123,'print("🐈")');
+assert.equal(packet.readUInt32LE(5),123);assert.equal(packet.subarray(9).toString(),'print("🐈")');assert.deepEqual([...pollPacket()],[0,67,70,53,2]);
+for(const id of [0,-1,0x100000000,1.5,NaN])assert.throws(()=>startPacket(id,''));
+assert.throws(()=>startPacket(1,'x'.repeat(1024*1024+1)));
+const stored=startPacket(123,'print(1)',{documentId:'abc-123',root:'C:\\temp\\猫'});
+assert.equal(stored[4],3);assert.equal(stored[9],7);assert.equal(stored.subarray(12,19).toString(),'abc-123');
+assert.equal(stored.subarray(19,19+stored.readUInt16LE(10)).toString(),'C:\\temp\\猫');assert.equal(stored.subarray(19+stored.readUInt16LE(10)).toString(),'print(1)');
+for(const storage of [{documentId:'../x',root:'C:\\temp'},{documentId:'a',root:'bad\0root'},{documentId:'a',root:'x'.repeat(1025)}])assert.throws(()=>startPacket(1,'',storage));
+const text=Buffer.from('hello 🐈'),start=Buffer.alloc(5+text.length);start.writeUInt32LE(123);start[4]=1;text.copy(start,5);
+assert.deepEqual(parseStart({ok:true,body:start}),{ok:true,id:123,state:'running',running:true,output:'hello 🐈'});
+const poll=Buffer.alloc(13+text.length);poll.writeUInt32LE(1);poll.writeUInt32LE(123,4);poll[8]=2;poll.writeUInt32LE(text.length,9);text.copy(poll,13);
+assert.deepEqual(parsePoll({ok:true,body:poll}),[{id:123,state:'stopped',running:false,output:'hello 🐈'}]);
+for(const body of [Buffer.alloc(0),Buffer.from([9,0,0,0]),poll.subarray(0,12),poll.subarray(0,poll.length-1),Buffer.concat([poll,Buffer.from([1])])])assert.throws(()=>parsePoll({ok:true,body}));
+const invalid=Buffer.from(poll);invalid[8]=9;assert.throws(()=>parsePoll({ok:true,body:invalid}));
+assert.throws(()=>parsePoll({ok:false,body:Buffer.from('failed')}));assert.throws(()=>parseStart({ok:true,body:Buffer.alloc(3)}));
+console.log('Managed protocol bounds, framing, states, and Unicode tests passed');
