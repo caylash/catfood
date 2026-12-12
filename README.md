@@ -1,4 +1,4 @@
-# Catfood
+# Catfood — Open-Source Modular Lua Executor & IDE for Minecraft
 
 Desktop Lua and JSON editor built with Electron, Monaco, and Vite. The original Catfood source is licensed under the [MIT License](licenses/LICENSE).
 
