@@ -26,6 +26,20 @@ Catfood must be built from source.
 - Node.js **24.20.0** (and its bundled npm).
 - For the Windows x64 desktop editor and local debugger: Visual Studio 2022 or Build Tools 2022 with the Desktop development with C++ workload, Windows SDK, x64 MSVC tools, and CMake 3.20 or newer.
 
+### Build a portable Windows EXE
+
+From the root of a clean checkout on Windows x64, run:
+
+```powershell
+npm ci --ignore-scripts --no-audit
+node node_modules/electron/install.js
+npm run build:exe
+```
+
+Open `release/editor/Catfood-Editor-<version>-portable.exe` to run the standalone editor and local debugger. This build leaves out the in-game mapper.
+
+### Run from source
+
 From the root of a clean source checkout:
 
 ```powershell

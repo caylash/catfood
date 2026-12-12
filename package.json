@@ -7,6 +7,7 @@
   "main": "app/main.cjs",
   "scripts": {
     "build": "vite build --config scripts/vite.config.mjs",
+    "build:exe": "npm run build && npm run luajit:build && npm run sandbox:build && electron-builder --config scripts/electron-editor.cjs --win portable --x64 --publish never",
     "native:build": "cmake -S native/mapper -B native/mapper/build -G \"Visual Studio 17 2022\" -A x64 && cmake --build native/mapper/build --config Release --target catfood-mapper",
     "package:win": "npm run native:build && npm run build && electron-builder --win portable --x64 --publish never",
     "start": "npm run build && node app/launch.cjs",
