@@ -1,6 +1,7 @@
 # Catfood — Open-Source Modular Lua Executor & IDE for Minecraft
 
-Desktop Lua and JSON editor built with Electron, Monaco, and Vite. The original Catfood source is licensed under the [MIT License](licenses/LICENSE).
+**Catfood** is an open-source, modular Lua executor, desktop editor, and local debugger built for **Minecraft 1.8.9** (**Forge** and **OneClient**) using **LuaJIT**, **Electron**, **Monaco**, and **Vite**. Write, test, and step-debug Lua scripts in an isolated Windows sandbox before running them in-game—or use the standalone editor without Minecraft or Java installed.
+The original Catfood source is licensed under the [MIT License](licenses/LICENSE).
 
 ![Catfood IDE showing a Lua script](assets/ide-screenshot.png)
 
