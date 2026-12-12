@@ -17,9 +17,11 @@ The local debugger can pause a script and inspect its variables:
 
 ![Catfood debugger paused on a Lua script](assets/debugger-screenshot.png)
 
-## Build from source
+## Download for Windows x64
 
-Catfood must be built from source.
+Download the portable EXE from [GitHub Releases](https://github.com/caylash/catfood/releases/latest) and run it without installing anything. The unsigned EXE includes the standalone editor and local debugger. It leaves out the in-game mapper.
+
+## Build from source
 
 ### Prerequisites
 
